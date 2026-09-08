@@ -1,8 +1,16 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
+import { generateToken } from "../lib/util.js";
 
 export const signup = async (req, res) => {
   const { fullName, email, password } = req.body;
+
+  if (!fullName || !email || !password) {
+    return res
+      .status(400)
+      .json({ message: "Please provide all required fields" });
+  }
+
   try {
     if (password.length < 6) {
       return res
@@ -27,12 +35,25 @@ export const signup = async (req, res) => {
 
     if (newUser) {
       // ! Generate jwt token here
-      
+      generateToken(newUser._id, res);
+      newUser.save();
 
+      res.status(201).json({
+        message: "User created successfully",
+        user: {
+          _id: newUser._id,
+          fullName: newUser.fullName,
+          email: newUser.email,
+          profilePic: newUser.profilePic,
+        },
+      });
     } else {
       return res.status(400).json({ message: "User not created" });
     }
-  } catch (error) {}
+  } catch (error) {
+    console.error("error in signup controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
 };
 
 export const login = (req, res) => {
