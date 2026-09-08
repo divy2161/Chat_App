@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import { generateToken } from "../lib/util.js";
+import cloudinary from "../lib/cloudinary.js";
 
 export const signup = async (req, res) => {
   const { fullName, email, password } = req.body;
@@ -97,6 +98,30 @@ export const logout = (req, res) => {
   }
 };
 
-export const updateProfile=async(req,res)=>{
-    
-}
+export const updateProfile = async (req, res) => {
+  try {
+    const { profilePic } = req.body;
+    const userId = req.user._id;
+
+    if (!profilePic) {
+      return res.status(400).json({ message: "Profile picture is required" });
+    }
+
+    // Upload the new profile picture to Cloudinary
+    const uploadResponse = await cloudinary.uploader.upload(profilePic);
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      { profilePic: uploadResponse.secure_url },
+      { new: true },
+    );
+    res
+      .status(200)
+      .json({
+        message: "Profile picture updated successfully",
+        user: updatedUser,
+      });
+  } catch (error) {
+    console.error("error in updateProfile controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
