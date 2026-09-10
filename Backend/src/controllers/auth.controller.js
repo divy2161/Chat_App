@@ -114,14 +114,26 @@ export const updateProfile = async (req, res) => {
       { profilePic: uploadResponse.secure_url },
       { new: true },
     );
-    res
-      .status(200)
-      .json({
-        message: "Profile picture updated successfully",
-        user: updatedUser,
-      });
+    res.status(200).json({
+      message: "Profile picture updated successfully",
+      user: updatedUser,
+    });
   } catch (error) {
     console.error("error in updateProfile controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+export const checkAuth = (req, res) => {
+  try {
+    console.log("REQ.USER:", req.user);
+
+    res.status(200).json({
+      success: true,
+      user: req.user,
+    });
+  } catch (error) {
+    console.error("error in checkAuth controller:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 };
