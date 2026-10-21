@@ -5,7 +5,7 @@ import HomePage from './pages/HomePage'
 import SettingsPage from './pages/SettingsPage'
 import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
-import signUpPage from './pages/SignUpPage'
+import SignUpPage from './pages/SignUpPage'
 import { useAuthStore } from './store/useAuthStore'
 import { Loader } from "lucide-react"
 import { Toaster } from 'react-hot-toast'
