@@ -10,8 +10,7 @@ dotenv.config();
 const app = express();
 
 // !Middleware
-app.use(express.json());
-app.use(cookieparser());
+
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -19,6 +18,8 @@ app.use(
   }),
 );
 
+app.use(express.json({ limit: "10mb" }));
+app.use(cookieparser());
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 
