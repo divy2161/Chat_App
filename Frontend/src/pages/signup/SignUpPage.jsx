@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 // import GenderCheckbox from "./GenderCheckbox";
 import { useState } from "react";
+import { useAuthStore } from "../../store/useAuthStore";
 // import useSignup from "../../hooks/useSignup";
 
 const SignUp = () => {
@@ -11,6 +12,8 @@ const SignUp = () => {
 		confirmPassword: "",
 		gender: "",
 	});
+
+	const { signup, isSignup } = useAuthStore;
 
 	const { loading, signup } = useSignup();
 
