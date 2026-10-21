@@ -57,7 +57,17 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  updateProfile: async(data)=>{
-
+  updateProfile: async (data) => {
+    set({ isUpdatingProfile: true });
+    try {
+      const res = await axiosInstance.put("/auth/update-profile", data);
+      set({ authUser: res.data });
+      toast.success("Profile updated successfully");
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      toast.error("Error updating profile");
+    } finally {
+      set({ isUpdatingProfile: false });
+    }
   },
 }));
