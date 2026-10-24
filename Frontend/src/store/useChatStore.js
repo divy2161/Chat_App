@@ -44,6 +44,6 @@ export const useChatStore = create((set,get) => ({
 
   },
 
-  setSelectedUser:(user)=>{set({selectedUser})},
+  setSelectedUser:(selectedUser)=>{set({selectedUser})},
 
 }));
